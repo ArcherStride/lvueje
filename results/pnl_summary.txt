@@ -1,0 +1,30 @@
+PNL SIMULATION SUMMARY (trigger-based ladder)
+
+structure: 19 x 50 BTC short perps @ 64,212.5, unwound by
+stop triggers 65,287..68,237
+base book (named instruments, mark IV): 1,011 BTC 28AUG26 + 1,861 BTC 25SEP26
+  809 BTC-28AUG26-64000-P, 202 BTC-28AUG26-65000-P, 634 BTC-25SEP26-64000-P, 658 BTC-25SEP26-65000-P, 569 BTC-25SEP26-70000-P
+
+premium at entry (named book)  $10,105,413
+hedge unwind cost above band  $1,778,525
+plateau above ~68.3k          $8,326,888
+downside slope below band     -1,923 BTC per $1 (book crash delta outruns the 1,400 hedge)
+terminal PnL at 56k           $-9,346,512
+
+same book naked (no perp hedge):
+  flat +$10,105,413 above 66k, slope -2,873 BTC per $1 below the strikes,
+  $-17,148,387 at 56k; breakeven ~$61,960
+
+sensitivity (smooth trigger-strike book: notional / premium /
+combined at 56k / at 76k):
+  T=20d vol 0.30 (28AUG26 tenor, mkt IV):  2,329 BTC, $7,261,776, -9.0M, +5.5M
+  T=22d vol 0.55 (22d, vol 55 (legacy)):  2,854 BTC, $12,196,180, -7.6M, +10.4M
+  T=35d vol 0.55 (35d, vol 55 (legacy)):  2,958 BTC, $15,303,482, -5.5M, +13.5M
+  T=48d vol 0.34 (25SEP26 tenor, mkt IV):  2,814 BTC, $11,182,244, -8.2M, +9.4M
+
+campaign accounting at snapshot:
+  deposited      $2,441,524
+  realized pnl   $-624,114
+  fees           $59,845
+  unrealized     $-587,271
+  equity         $1,189,324 (-1,252,200 vs deposited)

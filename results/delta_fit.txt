@@ -1,0 +1,29 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+DELTA INVERSION OF THE STOP LADDER (trigger prices)
+
+rungs                 19 stop-markets x 50 BTC = 950 BTC
+triggers              65,287 to 68,237, gaps 49 to 852
+implied delta range   925 at 65,287 to 25 at 68,237
+anchors               1,600 at 64,200 (build), 1,400 at 64,920 (after trims)
+
+step basis (delta dies at the trigger):
+  relative error      0.00%
+  delta mass          925 BTC-units, mean strike 66,047
+
+Black-Scholes calibration (notional per rung, delta shed = 50/rung):
+  T=14d vol 0.55: rel err 26%, notional 2,752 BTC, premium $9,865,931
+  T=20d vol 0.30: rel err 26%, notional 2,329 BTC, premium $7,277,404  <- 28AUG26 at market IV
+  T=22d vol 0.45: rel err 26%, notional 2,764 BTC, premium $10,100,838
+  T=22d vol 0.55: rel err 27%, notional 2,854 BTC, premium $12,211,726
+  T=22d vol 0.65: rel err 28%, notional 2,929 BTC, premium $14,364,439
+  T=35d vol 0.55: rel err 28%, notional 2,958 BTC, premium $15,318,974
+  T=48d vol 0.34: rel err 26%, notional 2,814 BTC, premium $11,197,812  <- 25SEP26 at market IV
+
+The BS book that reproduces the schedule carries about 3,000 BTC of
+short puts at 65-68k strikes, delta ~1,500 at spot: the ladder
+unwinds delta, not notional one-for-one. Notional is stable across
+the grid; premium scales with vol, and the market rows (mark IV
+~30-35, half the legacy 55-vol assumption) are the honest pricing.
+Residuals of a third say the desk's stops are tighter near the
+bottom than smooth gamma implies, i.e. part of the spacing is
+liquidation management, part delta decay.

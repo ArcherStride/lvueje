@@ -1,0 +1,72 @@
+STEP 1  OBSERVED PERP-SIDE ORDERS (the hedge)
+   1  STOP-MARKET BUY reduce-only 50 BTC  trigger 65,287  collar 70,509
+   2  STOP-MARKET BUY reduce-only 50 BTC  trigger 65,340  collar 70,567
+   3  STOP-MARKET BUY reduce-only 50 BTC  trigger 65,389  collar 70,620
+   4  STOP-MARKET BUY reduce-only 50 BTC  trigger 65,441  collar 70,676
+   5  STOP-MARKET BUY reduce-only 50 BTC  trigger 65,496  collar 70,735
+   6  STOP-MARKET BUY reduce-only 50 BTC  trigger 65,555  collar 70,799
+   7  STOP-MARKET BUY reduce-only 50 BTC  trigger 65,619  collar 70,868
+   8  STOP-MARKET BUY reduce-only 50 BTC  trigger 65,688  collar 70,943
+   9  STOP-MARKET BUY reduce-only 50 BTC  trigger 65,764  collar 71,025
+  10  STOP-MARKET BUY reduce-only 50 BTC  trigger 65,847  collar 71,114
+  11  STOP-MARKET BUY reduce-only 50 BTC  trigger 65,939  collar 71,214
+  12  STOP-MARKET BUY reduce-only 50 BTC  trigger 66,044  collar 71,327
+  13  STOP-MARKET BUY reduce-only 50 BTC  trigger 66,163  collar 71,456
+  14  STOP-MARKET BUY reduce-only 50 BTC  trigger 66,302  collar 71,606
+  15  STOP-MARKET BUY reduce-only 50 BTC  trigger 66,470  collar 71,787
+  16  STOP-MARKET BUY reduce-only 50 BTC  trigger 66,680  collar 72,014
+  17  STOP-MARKET BUY reduce-only 50 BTC  trigger 66,962  collar 72,318
+  18  STOP-MARKET BUY reduce-only 50 BTC  trigger 67,385  collar 72,775
+  19  STOP-MARKET BUY reduce-only 50 BTC  trigger 68,237  collar 73,695
+  anchors from fills: hedge built at -1,600 BTC @ 64,212; -1,400 BTC after the 65k trims @ 64,920
+
+STEP 2  EACH STOP IS A DELTA SAMPLE
+  a stop buying 50 BTC at trigger j fires when the book has shed
+  another 50 BTC of positive delta, so Delta(T_j) = 950 - 50(j-1/2):
+    Delta(65,287) = 925
+    Delta(65,496) = 725
+    Delta(65,847) = 475
+    Delta(66,302) = 275
+    Delta(68,237) = 25
+
+STEP 3  MODEL-FREE FIT (delta dies exactly at a strike)
+  residual 0.00%; gamma mass 925 BTC-units at 65,300..68,250, mean 66,047
+  => the book's strikes are the trigger zone itself, 65-68k
+
+STEP 4  BLACK-SCHOLES CALIBRATION AT MARKET IV (T=20d, vol 30%, smoothness lambda 20)
+  constraints: delta shed between triggers = 50 BTC; delta at spot = 1,500; residual 26%
+  notional 2,330 BTC, delta at spot 1,492, hedge ratio 0.64
+
+STEP 5  EXPIRY BOUNDS FROM OPEN INTEREST
+  the delta schedule is nearly invariant along sigma*sqrt(T), so
+  refitting it against each listed expiry at its own mark IV barely
+  separates the tenors that have enough OI to try --
+     14AUG26 (  6.3d): residual 84.1%, OI-bounded notional     516 BTC, zone put OI     512 BTC
+     28AUG26 ( 20.3d): residual 35.5%, OI-bounded notional   2,249 BTC, zone put OI   2,018 BTC
+     25SEP26 ( 48.3d): residual 26.6%, OI-bounded notional   2,791 BTC, zone put OI   2,800 BTC
+     30OCT26 ( 83.3d): residual 88.3%, OI-bounded notional     488 BTC, zone put OI     477 BTC
+     25DEC26 (139.3d): residual 30.7%, OI-bounded notional   2,835 BTC, zone put OI   1,830 BTC
+     26MAR27 (230.3d): residual 74.3%, OI-bounded notional   1,195 BTC, zone put OI     983 BTC
+  -- among tenors whose OI can carry size (28AUG26, 25SEP26, and,
+  more weakly, 25DEC26) the residual sits in a narrow 37-45% band:
+  tenor is at best weakly identified, and the other expiries fail
+  on OI, not on shape. Expiry is therefore bounded, not observed:
+  a short put position of N BTC implies open interest >= N in that
+  instrument, no single expiry covers the ~3,000 BTC the schedule
+  wants, and the two nearest monthlies that can carry size are
+  28AUG26 and 25SEP26 -- the candidate book below spans both.
+
+STEP 6  THE NAMED BOOK (OI-bounded fit on listed instruments, mark IV)
+  menu: 28AUG26 + 25SEP26 puts, strikes 64,000..70,000; residual 25.6%
+  SELL   809.3 BTC  BTC-28AUG26-64000-P    iv 30%  OI   809.3  (= full OI)
+  SELL   202.1 BTC  BTC-28AUG26-65000-P    iv 30%  OI   844.2
+  SELL   634.2 BTC  BTC-25SEP26-64000-P    iv 34%  OI   634.2  (= full OI)
+  SELL   658.5 BTC  BTC-25SEP26-65000-P    iv 34%  OI   658.5  (= full OI)
+  SELL   568.6 BTC  BTC-25SEP26-70000-P    iv 33%  OI 1,514.7
+  TOTAL   2,873 BTC  delta at spot +1,498 vs hedge -950
+  premium at entry (BS @ 64,212, mark IV)  $10,105,413
+  premium at snapshot marks                 $8,747,587
+  caveats: expiry split is the OI-preferred candidate, not an
+  observation; IVs are snapshot marks, not the IVs the desk sold at;
+  OI caps count all market participants, so these sizes are the
+  largest position consistent with the public record.

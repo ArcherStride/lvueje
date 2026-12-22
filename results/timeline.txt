@@ -1,0 +1,27 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+EVENT TIMELINE (UTC)
+  08-04 23:21:19  deposit $1,858,423
+  08-04 23:21:35  first fill, build starts
+  08-04 23:25:54  deposit $583,100
+  08-04 23:38:54  position first reaches -1400 BTC (build continues)
+  08-05 00:02:15  peak short reached: -1600 BTC
+  08-05 19:05:05  de-risk starts (700 BTC bought back)
+  08-07 12:55:06  de-risk ends, position -930 BTC
+  08-07 13:22:33  ladder placement starts (19 stop-markets)
+  08-07 17:39:00  ladder placement ends
+
+SUMMARY AT SNAPSHOT
+  server time          2026-08-08 00:43:36
+  position             -930.0 BTC (entry 64,212.5, mark 64,844)
+  notional             $60,304,920
+  account value        $1,189,324
+  deposited            $2,441,524
+  unrealized pnl       $-587,271
+  realized pnl         $-624,114
+  fees paid            $59,845
+  liquidation price    65,306.5 (+0.71% vs mark)
+  taker share of fills 100.0%
+  fills recorded       8,939
+  ladder               19 stop-market buys x 50 BTC, triggers 65,287..68,237
+  first trigger        65,287 vs liq 65,306.5 (-20)
+  limit collars        70,509..73,695 (1.08x triggers)

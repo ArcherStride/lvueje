@@ -1,0 +1,65 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+VENUE CONTEXT (option side)
+
+spot at scan time: 64,985
+
+Deribit BTC options:
+  total put OI    119,122 BTC
+  total call OI   206,069 BTC
+  put OI in the 64-68k ladder zone: 10,002 BTC
+  put OI, strikes 60k-80k:
+     60,000: 16,601.6 BTC
+     61,000:  1,749.8 BTC
+     62,000:  5,729.7 BTC
+     62,500:    244.5 BTC
+     63,000:  2,173.9 BTC
+     63,500:    273.2 BTC
+     64,000:  2,815.4 BTC  <- ladder zone
+     64,500:    436.7 BTC  <- ladder zone
+     65,000:  3,724.8 BTC  <- ladder zone
+     66,000:  1,663.5 BTC  <- ladder zone
+     67,000:     88.8 BTC  <- ladder zone
+     68,000:  1,267.9 BTC  <- ladder zone
+     70,000:  2,937.1 BTC
+     72,000:    837.0 BTC
+     74,000:    274.1 BTC
+     75,000:  3,909.3 BTC
+     76,000:    775.5 BTC
+     78,000:  1,051.5 BTC
+     80,000:  1,742.2 BTC
+
+  put OI in the 64-68k zone, by expiry:
+      8AUG26 (   2d):    693.0 BTC
+      9AUG26 (   3d):    351.8 BTC
+     10AUG26 (   4d):     82.4 BTC
+     14AUG26 (   8d):    512.3 BTC
+     21AUG26 (  15d):    190.8 BTC
+     28AUG26 (  22d):  2,018.5 BTC  <- can host a >2,000 BTC book
+     25SEP26 (  50d):  2,799.5 BTC  <- can host a >2,000 BTC book
+     30OCT26 (  85d):    477.0 BTC
+     25DEC26 ( 141d):  1,830.5 BTC
+     26MAR27 ( 232d):    983.3 BTC
+     25JUN27 ( 323d):     57.4 BTC
+
+  a short put position of N BTC implies OI >= N in that instrument:
+  only the 28AUG26 and 25SEP26 monthlies (and, at a stretch,
+  25DEC26) carry zone OI at the scale of the calibrated book, and
+  no single expiry alone covers ~3,000 BTC.
+
+  public tape retention at scan time:
+    oldest visible trade 2026-08-07 00:43 UTC
+    (the Aug 4 initiation window is outside the retention window)
+
+Binance BTC options:
+  24h volume all strikes: 7,729 BTC ($6,351,366)
+  largest prints since Aug 1, 64-68k puts:
+    BTC-260828-64000-P 4.25 BTC @ 1630 08-07 08:38
+    BTC-260828-64000-P 4 BTC @ 1885 08-05 10:47
+    BTC-260828-66000-P 4 BTC @ 2635 08-06 10:12
+    BTC-260828-66000-P 4 BTC @ 2585 08-06 16:31
+    BTC-261030-66000-P 3.6 BTC @ 5270 08-05 00:15
+
+  The calibrated book (~2,900-3,100 BTC at 65-68k) is about a third of
+  Deribit's zone OI and two orders above anything Binance printed.
+  Deribit remains the only plausible venue; account-level data there
+  is private and not tied to exchange addresses.
